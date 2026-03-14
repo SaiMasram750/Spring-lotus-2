@@ -1,70 +1,81 @@
-# Getting Started with Create React App
+# ✨ Mental Wellness Check-In Assistant
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A non-medical AI-powered web application that encourages users to reflect on their daily emotional state and receive supportive, positive feedback.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Mood Selection**: Choose from 5 mood states, dynamically altering the contextual labels.
+- **Dynamic Stress Slider**: Slider ranges constraint smartly based on selected mood (e.g., Great restricts to 1-4).
+- **Thought Sharing**: Express feelings in up to 500 characters.
+- **AI-Powered Responses**: Get empathetic validation, coping suggestions, and wellness tips.
+- **User Progression**: Accumulate XP from check-ins, build daily streaks, and watch a smooth animated `LevelProgressBar` track your wellness journey.
+- **Advanced Analytics**:
+  - **Mood Trends**: Track your emotional trajectory on a Recharts LineChart.
+  - **Mind Garden (Word Cloud)**: Highlights frequent reflection keywords dynamically via NLP text extraction.
+  - **Consistency Heatmap**: A GitHub-style contribution grid charting your daily logging streaks.
+- **Responsive Design**: Works seamlessly on mobile and desktop with a modern minimalist Sage-aesthetic.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React + Tailwind CSS + Recharts (for Data Visualization)
+- **State Management**: React Hooks
+- **Mock AI**: Simulated responses (ready for Claude API integration)
+- **No Backend**: Stateless, client-side only (w/ browser memory)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
+- Node.js 14+
+- npm or yarn
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Installation
 
-### `npm run build`
+```bash
+cd mental-wellness-app
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app will open at `http://localhost:3000`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/
+│   ├── CheckInForm.jsx      # Main form component
+│   ├── ResponseCard.jsx     # AI response display
+│   └── History.jsx          # Session history
+├── hooks/
+│   └── useCheckIn.js        # Custom hook for state management
+├── utils/
+│   ├── mockAI.js            # Mock AI response generator
+│   └── constants.js         # Mood options and response templates
+├── App.js                   # Main app component
+└── App.css                  # Custom animations
+```
 
-### `npm run eject`
+## Usage
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Select your current mood
+2. Adjust your stress level
+3. Share what's on your mind
+4. Click "Get Support & Insights"
+5. Receive empathetic feedback and wellness suggestions
+6. Start a new check-in or review your session history
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Future Enhancements
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Integration with Claude or OpenRouter APIs for dynamic generative AI responses
+- User authentication and cloud data persistence (MongoDB/Firebase)
+- Customizable push-notifications for daily wellness reminders
+- Export check-in summaries as PDF Reports
+- Dark mode support
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Notes
 
-## Learn More
+This is a non-medical wellness tool designed for emotional awareness and general well-being. It is not a substitute for professional mental health services.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## License
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
