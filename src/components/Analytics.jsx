@@ -3,15 +3,6 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { analyzeReflection } from '../utils/analysis';
 
 export default function Analytics({ logs = [] }) {
-  if (!logs || logs.length === 0) {
-    return (
-      <div className="bg-white rounded-2xl p-12 mt-6 text-center border border-stone-100 shadow-sm">
-        <h3 className="text-xl font-light text-stone-800 mb-2">Reflect to Discover</h3>
-        <p className="text-stone-500">Your analytics will appear here after your first check-in.</p>
-      </div>
-    );
-  }
-
   // Helper to convert mood to numerical score for the chart
   const getMoodScore = (mood) => {
     switch (mood) {
@@ -26,6 +17,7 @@ export default function Analytics({ logs = [] }) {
 
   // --- 1. Mood Trend LineChart ---
   const moodTrendData = useMemo(() => {
+    if (!logs || logs.length === 0) return [];
     // Reverse to chronological order for the chart (assuming logs are newest-first)
     return [...logs].reverse().slice(-14).map((log, index) => ({
       index: index + 1,
@@ -37,6 +29,7 @@ export default function Analytics({ logs = [] }) {
 
   // --- 2. Keyword Cloud (Tag Cloud) ---
   const keywordData = useMemo(() => {
+    if (!logs || logs.length === 0) return [];
     // Get last 10 logs
     const recentLogs = logs.slice(0, 10);
     const frequencies = {};
@@ -60,7 +53,7 @@ export default function Analytics({ logs = [] }) {
   }, [logs]);
 
   // Function to determine font size based on relative frequency
-  const maxKeywordCount = Math.max(...keywordData.map(k => k.count), 1);
+  const maxKeywordCount = keywordData.length > 0 ? Math.max(...keywordData.map(k => k.count), 1) : 1;
   const getKeywordStyle = (count) => {
     const ratio = count / maxKeywordCount;
     if (ratio > 0.8) return "text-3xl font-bold text-emerald-800";
@@ -71,6 +64,7 @@ export default function Analytics({ logs = [] }) {
 
   // --- 3. Consistency Heatmap (GitHub Style) ---
   const heatmapData = useMemo(() => {
+    if (!logs || logs.length === 0) return [];
     // Generate the last 28 days
     const days = [];
     const today = new Date();
@@ -96,7 +90,6 @@ export default function Analytics({ logs = [] }) {
     return days;
   }, [logs]);
 
-
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
@@ -110,6 +103,17 @@ export default function Analytics({ logs = [] }) {
     }
     return null;
   };
+
+  // Moved early return after hooks
+  if (!logs || logs.length === 0) {
+    return (
+      <div className="bg-white rounded-2xl p-12 mt-6 text-center border border-stone-100 shadow-sm">
+        <h3 className="text-xl font-light text-stone-800 mb-2">Reflect to Discover</h3>
+        <p className="text-stone-500">Your analytics will appear here after your first check-in.</p>
+      </div>
+    );
+  }
+
 
   return (
     <div className="space-y-6 animate-fadeIn">
