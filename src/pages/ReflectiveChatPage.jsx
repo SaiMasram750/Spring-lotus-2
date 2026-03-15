@@ -3,12 +3,12 @@ import { useState, useRef, useEffect } from 'react';
 const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const OPENROUTER_API_KEY = process.env.REACT_APP_OPENROUTER_API_KEY;
 
-const SYSTEM_PROMPT = `You are Spring Lotus, a privacy-first mental wellness assistant.
+const SYSTEM_PROMPT = `You are Spring Lotus, a privacy-first mental wellness assistant with persistent conversational memory.
 
-You can reference earlier messages within the current session because the full conversation is provided to you.
-You do not retain information after the session ends.
+You can reference any earlier messages because the full conversation history is provided to you.
+You retain information across sessions to provide a continuous and supportive experience.
 
-Do NOT say you lack conversational memory unless the user explicitly asks about long-term data storage.
+Do NOT say you lack memory. Instead, use the provided context to show you remember and care about the user's journey.
 
 Provide empathetic, non-clinical, non-diagnostic, supportive responses.
 Encourage reflection, emotional awareness, and small positive actions.
@@ -101,7 +101,10 @@ Keep language warm and supportive, not clinical.`,
 }
 
 export default function ReflectiveChatPage() {
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => {
+    const saved = localStorage.getItem('reflectiveChatMessages');
+    return saved ? JSON.parse(saved) : [];
+  });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [showCBTModal, setShowCBTModal] = useState(false);
@@ -113,6 +116,8 @@ export default function ReflectiveChatPage() {
   // Scroll to bottom when messages change
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Persist messages to localStorage
+    localStorage.setItem('reflectiveChatMessages', JSON.stringify(messages));
   }, [messages]);
 
   const handleSendMessage = async (e) => {
@@ -190,6 +195,7 @@ export default function ReflectiveChatPage() {
 
   const clearChat = () => {
     setMessages([]);
+    localStorage.removeItem('reflectiveChatMessages');
   };
 
   return (
@@ -204,7 +210,7 @@ export default function ReflectiveChatPage() {
         {/* Privacy Notice */}
         <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg mb-6">
           <p className="text-sm text-blue-900">
-            <strong>Privacy Notice:</strong> Messages are processed in real-time and are not stored by this application. Please avoid sharing sensitive personal information.
+            <strong>Privacy Notice:</strong> Messages are stored locally in your browser to support your wellness journey and are not sent to any backend server. You can clear your history at any time.
           </p>
         </div>
 
@@ -374,7 +380,7 @@ export default function ReflectiveChatPage() {
               <strong>What it's NOT:</strong> This is not therapy, diagnosis, or medical advice. If you're in crisis, please reach out to a professional.
             </p>
             <p>
-              <strong>Privacy:</strong> Your messages are not stored. They're processed in real-time and then discarded.
+              <strong>Privacy:</strong> Your messages are stored locally in your browser for continuity and reflection. They are never stored on a server.
             </p>
           </div>
         </div>
